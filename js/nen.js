@@ -38,22 +38,37 @@ class Vat {
   xoa() { this.e.remove(); }
 }
 const cach = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-/* kéo thả; mỗi ngón tay giữ một vật nên bé tì tay lên màn hình vẫn chơi được */
-function keo(v, { bat, di, tha } = {}) {
-  let id = null, dx, dy; const e = v.e; e.classList.add('keo');
+/* kéo thả; mỗi ngón tay giữ một vật nên bé tì tay lên màn hình vẫn chơi được.
+   nhap: bé chỉ chạm mà không kéo (nếu không có thì coi như thả tại chỗ) */
+const dangKeo = new Set();
+function keo(v, { bat, di, tha, nhap } = {}) {
+  let id = null, dx, dy, x0, y0, xa = 0, t0 = 0; const e = v.e; e.classList.add('keo');
+  const nha = ev => { if (id === null) return; id = null; dangKeo.delete(nha); v.s = v.s0; e.classList.remove('dang'); v.ve(); if (nhap && xa < 5 * M.u && Date.now() - t0 < 700) nhap(v, ev); else tha && tha(v, ev); };
   e.addEventListener('pointerdown', ev => {
-    if (id !== null || v.khoa) return; ev.preventDefault(); id = ev.pointerId; try { e.setPointerCapture(id); } catch (_) {}
-    dx = v.x - ev.clientX; dy = v.y - ev.clientY; v.tw = 0; v.s0 = v.s; v.s = v.s0 * 1.14; v.e.classList.add('dang'); v.ve(); AM.fx('nhac'); goiy(); bat && bat(v);
+    if (v.khoa) return; ev.preventDefault(); if (id !== null) { if (ev.pointerId !== id && Date.now() - t0 < 4000) return; nha(); if (v.khoa) return; }
+    id = ev.pointerId; try { e.setPointerCapture(id); } catch (_) {} t0 = Date.now(); xa = 0; x0 = ev.clientX; y0 = ev.clientY;
+    dx = v.x - x0; dy = v.y - y0; v.tw = 0; v.s0 = v.s; v.s = v.s0 * 1.14; e.classList.add('dang'); v.ve(); dangKeo.add(nha); AM.fx('nhac'); goiy(); bat && bat(v);
   });
-  e.addEventListener('pointermove', ev => { if (ev.pointerId !== id) return; v.x = ev.clientX + dx; v.y = ev.clientY + dy; v.ve(); goiy(); di && di(v); });
-  const het = ev => { if (ev.pointerId !== id) return; id = null; v.s = v.s0; v.e.classList.remove('dang'); v.ve(); tha && tha(v); };
-  e.addEventListener('pointerup', het); e.addEventListener('pointercancel', het);
+  e.addEventListener('pointermove', ev => { if (ev.pointerId !== id) return; t0 = Math.max(t0, Date.now() - 600); xa = Math.max(xa, Math.hypot(ev.clientX - x0, ev.clientY - y0)); v.x = Math.min(M.W, Math.max(0, ev.clientX + dx)); v.y = Math.min(M.H, Math.max(0, ev.clientY + dy)); v.ve(); goiy(); di && di(v); });
+  const het = ev => { if (ev.pointerId === id) nha(ev); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => e.addEventListener(n, het));
 }
+/* rời app giữa lúc đang kéo: thả hết ra để vật không bị kẹt */
+addEventListener('blur', () => [...dangKeo].forEach(f => f())); document.addEventListener('visibilitychange', () => [...dangKeo].forEach(f => f()));
 function cham(v, fn) { v.e.classList.add('cham'); v.e.addEventListener('pointerdown', ev => { ev.preventDefault(); if (!v.khoa) { goiy(); fn(v, ev); } }); }
+
+/* chạm chỗ nào cũng có phản hồi: chạm bạn thú thì bạn cười, chạm nền thì có sao nhỏ */
+const TIENG_THU = { cho: 't_cho', meo: 't_meo', bo: 't_bo', heo: 't_heo', ech: 't_ech', ga: 't_ga' }; let tC = 0;
+san.addEventListener('pointerdown', ev => {
+  if (ev.target.closest('button,.keo,.cham,canvas,[data-r],.rieng')) return; const x = ev.clientX, y = ev.clientY;
+  const t = [...san.querySelectorAll('.v .thu')].reverse().find(q => { const r = q.getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; });
+  if (t && Date.now() - tC > 500) { tC = Date.now(); const k = t.classList[1], i = t.closest('.in'), cu = ['ha', 'cuoi', 'nham'].filter(c => t.classList.contains(c)); i.classList.remove('nay'); void i.offsetWidth; i.classList.add('nay'); if (!cu.length) { t.classList.add('cuoi'); setTimeout(() => t.classList.remove('cuoi'), 900); } setTimeout(() => i.classList.remove('nay'), 700); AM.fx(TIENG_THU[k] || 'vui'); phao(x, y, 7, 14); }
+  else if (!t) { AM.go([72, 74, 76, 79, 81, 84][ri(6)], 0, .22); phao(x, y, 5, 9); }
+});
 
 /* gợi ý bằng bàn tay khi bé ngồi yên */
 let gt = 0, gf = null, tay = null;
-function goiy(f) { if (f !== undefined) gf = f; clearTimeout(gt); if (tay) { tay.xoa(); tay = null; } if (gf) gt = setTimeout(chi, 6500); }
+function goiy(f) { if (f !== undefined) gf = f; clearTimeout(gt); if (tay) { tay.xoa(); tay = null; } if (gf) gt = setTimeout(chi, 3800); }
 async function chi() {
   const g = gf && gf(); if (!g) return goiy(); const [a, b] = g, z = 17 * M.u, off = o => ({ x: o.x + z * .22, y: o.y + z * .42 });
   const t = tay = new Vat(TAY, 0, 0, z, z, 'tay'); t.dat(off(a));
@@ -77,7 +92,7 @@ function phao(x, y, n = 26, r = 42) {
 const khen = () => AM.noi('ok' + (1 + ri(5)));
 
 /* lưu trong máy */
-let luu = { nhan: [], nghi: 0, nhac: true, giong: true, ai: 1 };
+let luu = { nhan: [], chu: {}, nghi: 0, nhac: true, giong: true, ai: 1 };
 try { luu = Object.assign(luu, JSON.parse(localStorage.getItem('nha-thu-bong') || '{}')); } catch (e) {}
 const ghi = () => { try { localStorage.setItem('nha-thu-bong', JSON.stringify(luu)); } catch (e) {} };
 

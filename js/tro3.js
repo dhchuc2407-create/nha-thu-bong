@@ -7,7 +7,7 @@ const LUNG = `<svg viewBox="0 0 100 100"><rect x="2" y="5" width="96" height="94
 const MAT = (k, i) => `<svg viewBox="0 0 100 100" style="position:absolute;inset:0"><rect x="2" y="5" width="96" height="94" rx="17" fill="#40204a" opacity=".18"/><rect x="2" y="1" width="96" height="94" rx="17" fill="#fff"/><rect x="9" y="8" width="82" height="80" rx="11" fill="${['#FFE3A6', '#CDEFF5', '#FFD3DE', '#D9F2C8'][i % 4]}"/></svg><div style="position:absolute;inset:14% 13% 18%">${dau(k)}</div>`;
 T.lat = async c => {
   const s = c.st, u = M.u; if (!s.v) { const a = tron(HINH.THU); s.v = [a.slice(0, 2), a.slice(2, 5), a.slice(5, 8)].map(x => tron([...x, ...x])); s.i = 0; s.xong = {}; }
-  san.style.background = '#2F9E96';
+  san.style.background = 'linear-gradient(160deg,#5FD3C4,#3E8FD8)';
   nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 28 }, (_, i) => `<path d="M${(i % 7) * 160 + (Math.floor(i / 7) % 2) * 80} ${Math.floor(i / 7) * 160 + 10}l34 34l-34 34l-34 -34Z" fill="#fff" opacity=".09"/>`).join('')}</svg></div>`);
   if (c.dau) { AM.noi('i_lat'); c.dau = false; }
   for (; s.i < s.v.length; s.i++) {
@@ -15,7 +15,7 @@ T.lat = async c => {
     await new Promise(r => {
       let mo = null, ban = true, con = n / 2; const mau = [...new Set(ds)];
       const vs = ds.map((k, i) => { const v = new Vat('', X[i % cot], Y[Math.floor(i / cot)], w); v.k = k; v.ngua = 1; const m = () => v.i.innerHTML = v.ngua ? MAT(k, mau.indexOf(k)) : LUNG; m(); v.dat({ s: 0 }).toi({ s: 1 }, 350, 'nay', i * 70);
-        v.lat = async ng => { await v.i.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.04)' }], { duration: 130, easing: 'ease-in' }).finished; v.ngua = ng; m(); v.i.animate([{ transform: 'scaleX(.04)' }, { transform: 'scaleX(1)' }], { duration: 160, easing: 'ease-out' }); };
+        v.lat = async ng => { v.ngua = ng; v.i.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.04)' }], { duration: 130, easing: 'ease-in' }); await wait(125); m(); v.i.animate([{ transform: 'scaleX(.04)' }, { transform: 'scaleX(1)' }], { duration: 160, easing: 'ease-out' }); };
         cham(v, async () => {
           if (ban || v.ngua) return; AM.fx('vut');
           if (!mo) { mo = v; v.lat(1); AM.noi(k); return; }
@@ -26,7 +26,7 @@ T.lat = async c => {
           } else { AM.noi(k); await wait(1200); if (!c.ok()) return; await Promise.all([a.lat(0), v.lat(0)]); ban = false; }
         }); return v;
       }); s.vs = vs;
-      (async () => { await wait(n === 4 ? 2300 : 2900); if (!c.ok()) return; vs.forEach(v => v.lat(0)); AM.fx('vut'); await wait(350); ban = false; })();
+      (async () => { await wait(n === 4 ? 2300 : 2900); if (!c.ok()) return; AM.fx('vut'); await Promise.all(vs.map(v => v.lat(0))); await wait(200); ban = false; })();
       goiy(() => { if (ban) return; const u1 = vs.filter(v => !v.ngua), v = mo ? u1.find(q => q.k === mo.k) : u1[0]; return v && [v]; });
     });
     if (!c.ok()) return; s.vs.forEach((v, i) => v.toi({ s: 0 }, 260, 'vao', i * 30).then(() => v.xoa())); await wait(560); if (!c.ok()) return;
@@ -37,14 +37,14 @@ T.lat = async c => {
 /* ===== 10. HỨNG QUẢ ===== */
 const GIO = k => `<div style="position:absolute;left:19%;top:0;width:62%;height:76%">${thu(k)}</div><svg viewBox="0 0 200 110" style="position:absolute;left:0;bottom:0;height:46%">${p('M10 22H190L172 96Q169 108 156 108H44Q31 108 28 96Z', '#D9963F')}${p('M22 74H178L172 96Q169 108 156 108H44Q31 108 28 96Z', '#40204a', 'opacity=".14"')}${[0, 1, 2].map(r => [0, 1, 2, 3, 4, 5].map(i => p(`M${28 + i * 25 + (r % 2) * 10} ${42 + r * 20}h15v9h-15Z`, '#F2C078')).join('')).join('')}${p('M4 14Q4 4 14 4H186Q196 4 196 14V22Q196 32 186 32H14Q4 32 4 22Z', '#B87526')}${st('M16 18H184', '#FFE7BD', .85, 3)}</svg>`;
 T.hung = async c => {
-  const s = c.st, u = M.u, DICH = 12; s.n = s.n || 0; s.k = s.k || tron(['gau', 'heo', 'meo', 'cuu', 'khi'])[0];
+  const s = c.st, u = M.u, DICH = 12; s.n = s.n || 0; s.k = s.k || tron(['gau', 'heo', 'meo', 'tho', 'khi'])[0];
   san.style.background = 'linear-gradient(#9ADCF0,#F3F7D0 75%)'; const dy = M.H * .88, ch = Math.min(M.H * .3, 36 * u);
   const la = (x, y, r, m) => el(x, y, r, r * .92, m);
-  nen(T.may(1) + DOI(M.H * .74) + `<div style="left:${M.W / 2 - 9 * u}px;top:${ch * .5}px;width:${18 * u}px;height:${M.H * .78 - ch * .5}px;opacity:.9"><svg viewBox="0 0 100 300" preserveAspectRatio="none">${p('M34 0H66C64 120 70 240 92 300H8C30 240 36 120 34 0Z', '#B57A4B')}${p('M56 0H66C64 120 70 240 92 300H66C56 200 58 100 56 0Z', '#40204a', 'opacity=".13"')}</svg></div>
-<div style="left:-4%;right:-4%;top:${-ch * .5}px;height:${ch * 1.5}px"><svg viewBox="0 0 1000 300" preserveAspectRatio="none">${[40, 180, 330, 490, 650, 800, 950].map((x, i) => la(x, 170 + (i % 2) * 26, 118, '#4FA564')).join('')}${[100, 260, 420, 570, 730, 890].map((x, i) => la(x, 120 + (i % 2) * 24, 115, '#69BC72')).join('')}<path d="M30 200Q100 270 180 220Q260 280 340 215Q420 270 500 220Q580 275 660 220Q740 275 820 215Q900 265 970 200" fill="none" stroke="#E4FFD4" stroke-opacity=".6" stroke-width="3" stroke-dasharray="9 9" vector-effect="non-scaling-stroke"/></svg></div>`);
+  nen(T.may(1) + DOI(M.H * .74) + `
+<div style="left:-4%;right:-4%;top:${-ch * .5}px;height:${ch * 1.5}px"><svg viewBox="0 0 1000 300" preserveAspectRatio="none">${[40, 180, 330, 490, 650, 800, 950].map((x, i) => la(x, 170 + (i % 2) * 26, 118, '#4FA564')).join('')}${[100, 260, 420, 570, 730, 890].map((x, i) => la(x, 120 + (i % 2) * 24, 115, '#69BC72')).join('')}</svg></div>`);
   const gw = 42 * u, g = new Vat(GIO(s.k), M.W / 2, dy - gw * .36, gw, gw * .98); g.e.style.zIndex = 20;
   const thanh = new Vat('', M.W / 2, 7 * u, 44 * u, 6 * u); thanh.e.style.zIndex = 40; const ve = () => thanh.i.innerHTML = T.THANH(s.n / DICH); ve();
-  const QU = ['tao', 'chuoi', 'dau', 'dua', 'bap', 'carot'], fs = new Set(); let id = null, het = false;
+  const QU = tron(['tao', 'chuoi', 'dau', 'dua', 'cam', 'chanh', 'nho', 'xoai', 'cherry', 'dao', 'le', 'kiwi']).slice(0, 7), fs = new Set(); let id = null, het = false;
   /* kéo ở bất cứ đâu trên màn hình, giỏ chạy theo ngón tay */
   const lop = document.createElement('div'); lop.style.cssText = 'position:absolute;inset:0;z-index:30;touch-action:none;cursor:grab'; san.append(lop); let dx = M.W / 2;
   const theo = ev => { dx = Math.min(M.W - gw * .4, Math.max(gw * .4, ev.clientX)); goiy(); };
@@ -73,10 +73,10 @@ const OC = `<svg viewBox="0 0 120 150">${p('M12 14H108L66 142Q60 152 54 142Z', '
 const HOP = m => `<svg viewBox="0 0 120 120">${el(60, 108, 50, 9, '#40204a', 'opacity=".16"')}<g transform="translate(12 0) scale(.8)">${VIEN(m).replace(/<svg[^>]*>|<\/svg>/g, '')}</g>${p('M10 58H110L100 102Q98 110 90 110H30Q22 110 20 102Z', '#fff')}${p('M14 78H106L100 102Q98 110 90 110H30Q22 110 20 102Z', m, 'opacity=".75"')}${st('M18 68H102', '#C9A86A', .8, 2.6)}</svg>`;
 T.kem = async c => {
   const s = c.st, u = M.u; if (!s.ds) { s.ds = tron(HINH.THU).slice(0, 2); s.i = 0; }
-  san.style.background = '#FFC7D6'; const by = M.H * (M.L ? .7 : .66);
+  san.style.background = 'linear-gradient(#FFE0E8,#FFB9CE)'; const by = M.H * (M.L ? .7 : .66);
   nen(`<div style="left:0;right:0;top:0;height:${by}px"><svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 36 }, (_, i) => `<circle cx="${(i % 9) * 125 + (Math.floor(i / 9) % 2) * 62}" cy="${Math.floor(i / 9) * 125 + 60}" r="13" fill="#fff" opacity=".45"/>`).join('')}</svg></div>
 <div style="left:0;right:0;top:0;height:${12 * u}px"><svg viewBox="0 0 1000 100" preserveAspectRatio="none">${Array.from({ length: 12 }, (_, i) => p(`M${i * 84} 0H${i * 84 + 84}V60Q${i * 84 + 84} 98 ${i * 84 + 42} 98Q${i * 84} 98 ${i * 84} 60Z`, i % 2 ? '#fff' : '#3FB4A8')).join('')}</svg></div>
-<div style="left:0;right:0;top:${by}px;bottom:0;background:#3FB4A8"></div><div style="left:0;right:0;top:${by}px;height:${3 * u}px;background:#FFF6E2"></div><div style="left:0;right:0;top:${by + 5.5 * u}px;border-top:3px dashed rgba(255,255,255,.6)"></div>`);
+<div style="left:0;right:0;top:${by}px;bottom:0;background:#3FB4A8"></div><div style="left:0;right:0;top:${by}px;height:${3 * u}px;background:#FFF6E2"></div>`);
   for (; s.i < s.ds.length; s.i++) {
     const kw = M.L ? 21 * u : 32 * u, kh = kw * 3.05, kx = M.W / 2, ky = by + (M.L ? 4 : 6) * u - kh / 2, kem = new Vat('<div style="position:relative;width:100%;height:100%"></div>', kx, ky, kw, kh), kg = kem.i.firstChild; kem.e.style.zIndex = 8; kg.innerHTML = `<div style="position:absolute;left:0;bottom:0;width:100%;height:${kw * 1.25}px;z-index:9">${OC}</div>`; kem.dat({ s: 0 }).toi({ s: 1 }, 400, 'nay');
     const them = (html, w, x, y, z) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${kw / 2 + x - w / 2}px;bottom:${y}px;width:${w}px;height:${w}px;z-index:${z}`; d.innerHTML = html; kg.append(d); };
@@ -91,7 +91,7 @@ T.kem = async c => {
     const day0 = kw * 1.02, buoc = kw * .5, vw = kw * 1.02, chan = kem.y + kh / 2;
     await day(VI, HOP, 'kem1', 3, async (m, j, v) => { const y = day0 + j * buoc, w = vw * (1 - j * .1); await bay(VIEN(m), w, v, kx, chan - y - w / 2); them(VIEN(m), w, 0, y - w * .08, 8 - j); });
     if (!c.ok()) return;
-    await day(['dau', 'sao', 'tim', 'hoa', 'tao', 'chuoi'], k => vat(k), 'kem2', 3, async (k, j, v) => { const w = kw * .42, x = [0, -.27, .27][j] * kw, y = [day0 + 2 * buoc + kw * .62, day0 + buoc * 1.25, day0 + buoc * .75][j]; await bay(vat(k), w, v, kx + x, chan - y - w / 2); them(vat(k), w, x, y, 12); });
+    await day(['cherry', ...tron(['dau', 'sao', 'tim', 'hoa', 'chuoi', 'banhquy', 'keo', 'socola', 'kiwi', 'vietquat', 'keomut', 'donut']).slice(0, 5)], k => vat(k), 'kem2', 3, async (k, j, v) => { const w = kw * .42, x = [0, -.27, .27][j] * kw, y = [day0 + 2 * buoc + kw * .62, day0 + buoc * 1.25, day0 + buoc * .75][j]; await bay(vat(k), w, v, kx + x, chan - y - w / 2); them(vat(k), w, x, y, 12); });
     if (!c.ok()) return;
     const ah = M.L ? 62 * u : 62 * u, a = new Vat(thu(s.ds[s.i]), M.W + ah, by - ah * .3, ah * .833, ah); a.e.style.zIndex = 4; const ax = M.L ? M.W * .8 : M.W * .74; if (!M.L) kem.toi({ x: M.W * .26, s: .92 }, 400); await a.toi({ x: ax }, 600, 'ra'); if (!c.ok()) return; AM.noi('kem3');
     const nh = { x: kem.x, y: kem.y, s: kem.s }, mieng = { x: a.x, y: a.y - ah * .03 };
@@ -119,7 +119,7 @@ const DOM = {
 };
 const NEO = { m: [100, 18, 104], k: [100, 94, 118], c: [100, 164, 92] }, TL = { m: 80 / 120, k: 50 / 120, c: .5 };
 T.do = async c => {
-  const s = c.st, u = M.u; if (!s.ds) { s.ds = tron(['gau', 'meo', 'heo', 'cho', 'khi', 'truc', 'cuu', 'ga']).slice(0, 2); s.i = 0; }
+  const s = c.st, u = M.u; if (!s.ds) { s.ds = tron(['gau', 'meo', 'heo', 'cho', 'khi', 'truc', 'tho', 'ga']).slice(0, 2); s.i = 0; }
   san.style.background = '#F7D9EC'; const by = M.H * (M.L ? .9 : .68);
   nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 11 }, (_, i) => p(`M${i * 100} 0H${i * 100 + 50}V600H${i * 100}Z`, '#FFE8F4')).join('')}</svg></div><div style="left:0;right:0;top:${by}px;bottom:0;background:#C38BD0"></div><div style="left:0;right:0;top:${by}px;height:${2 * u}px;background:#fff"></div>` +
     dat(M.W / 2, by + 3 * u, Math.min(72 * u, M.W * .8), 15 * u, `<svg viewBox="0 0 200 40" preserveAspectRatio="none">${el(100, 20, 99, 19, '#8E5CB0')}${el(100, 20, 86, 14, 'none', 'stroke="#fff" stroke-width="2" stroke-dasharray="6 6"')}</svg>`));

@@ -11,7 +11,7 @@ const the = (h, w, le = 14) => `<div class="kinh the-hinh" style="border-radius:
 const SAU = `<svg viewBox="0 0 120 120">${p('M44 24Q36 4 24 6M72 22Q80 2 92 6', 'none', 'stroke="#2F7A3A" stroke-width="6" stroke-linecap="round"')}${el(23, 6, 7, 7, '#EF5A47')}${el(93, 6, 7, 7, '#EF5A47')}${el(60, 66, 52, 50, '#7CC95E')}${p('M112 66C112 94 90 116 60 116C34 116 12 98 8 74C40 102 86 100 111 58Z', '#40204a', 'opacity=".12"')}${st('M60 24A44 42 0 1 1 59.9 24', '#2F7A3A', .4)}<g class="thu cuoi0"><g class="ey">${el(44, 62, 8, 10, '#3A2A3F')}${el(78, 62, 8, 10, '#3A2A3F')}${el(47, 58, 3, 3.5, '#fff')}${el(81, 58, 3, 3.5, '#fff')}</g></g>${el(32, 80, 9, 6, '#FF8FA3', 'opacity=".7"')}${el(90, 80, 9, 6, '#FF8FA3', 'opacity=".7"')}<path d="M50 80Q61 92 72 80" fill="none" stroke="#3A2A3F" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 T.quy = async c => {
   const s = c.st, u = M.u; if (!s.v) {
-    const b1 = tron(Object.keys(MAU)), b2 = tron(['dau', 'chuoi', 'tao', 'bap', 'carot', 'dua']), b3 = tron(['sao', 'tim', 'hoa', 'oto', 'vit', 'nam']), b4 = tron(['be', 'gau', 'tho', 'ech', 'heo', 'ga']);
+    const b1 = tron(Object.keys(MAU)), b2 = tron(['dau', 'chuoi', 'tao', 'bap', 'carot', 'dua']), b3 = tron(['sao', 'buom', 'hoa', 'xebuyt', 'vit', 'nam']), b4 = tron(['be', 'gau', 'tho', 'ech', 'heo', 'ga']);
     const mk = (m, b) => ({ d: [...m].map(x => b['ABC'.indexOf(x)]), lc: tron([b[0], b[1], b[2]]) });
     s.v = [mk('ABABAB', b1.map(m => 'bong:' + m)), mk('ABABAB', b2), mk('AABAAB', b3), mk('ABCABC', b4)]; s.i = 0; }
   nenT('#7BD3C0', '#3F9FC8', tronMo('#fff', [[120, 90, 110], [880, 140, 150], [500, 560, 230], [260, 420, 60], [760, 470, 70]]));
@@ -75,7 +75,7 @@ T.dem = async c => {
 /* ===== TÌM HÌNH KHÁC ===== */
 T.khac = async c => {
   const s = c.st, u = M.u; if (!s.v) {
-    const t = tron(HINH.THU), m = tron(Object.keys(MAU)), v = tron(['oto', 'hoa', 'sao', 'nam', 'non', 'qua']), f = tron(['tao', 'chuoi', 'dau', 'bap', 'carot', 'ca']);
+    const t = tron(HINH.THU), m = tron(Object.keys(MAU)), v = tron(['oto', 'tim', 'bong']), f = tron(['tao', 'chuoi', 'dau', 'bap', 'carot', 'ca']);
     /* mỗi lượt: [hình chung, hình khác, kiểu khác]; khó dần: khác loại, khác màu, khác cỡ, khác chiều, khác nét mặt */
     s.v = [[t[0], t[1]], [v[0] + ':' + m[0], v[0] + ':' + m[1]], [f[0], f[0], 'nho'], [['ca', 'oto', 'vit'][ri(3)], 0, 'nguoc'], [tron(['gau', 'meo', 'tho', 'cho', 'sutu'])[0], 0, 'cuoi']].map(([a, b, k]) => ({ a, b: b || a, k, o: ri(4) })); s.i = 0; }
   nenT('#FFB56B', '#F0718A', tronMo('#fff', [[90, 520, 170], [930, 80, 190], [520, 60, 70], [700, 540, 90], [240, 130, 50]]));
@@ -96,7 +96,7 @@ T.khac = async c => {
 
 /* ===== TO VÀ NHỎ ===== */
 T.to = async c => {
-  const s = c.st, u = M.u; if (!s.v) { const t = ['be', ...tron(['gau', 'meo', 'heo', 'cho', 'khi', 'truc', 'cuu', 'ga'])], m = tron(['vm', 'tn', 'cn']); s.v = [0, 1, 2].map(i => ({ k: t[i], m: m[i], o: tron(i ? [1, .74, .52] : [1, .56]) })); s.v.forEach(q => { do q.h = tron(q.o); while (q.h.every((x, i) => x === q.o[i])); }); s.i = 0; }
+  const s = c.st, u = M.u; if (!s.v) { const t = ['be', ...tron(['gau', 'meo', 'heo', 'cho', 'khi', 'truc', 'tho', 'ga', 'chuot', 'ho'])], m = tron(['vm', 'tn', 'cn']); s.v = [0, 1, 2].map(i => ({ k: t[i], m: m[i], o: tron(i ? [1, .74, .52] : [1, .56]) })); s.v.forEach(q => { do q.h = tron(q.o); while (q.h.every((x, i) => x === q.o[i])); }); s.i = 0; }
   const sy = M.H * (M.L ? .72 : .58); nenT('#A9C7FF', '#8C7BE6', tronMo('#fff', [[140, 110, 90], [860, 90, 130], [480, 40, 50]]));
   nen(`<div style="left:0;right:0;top:${sy}px;bottom:0;background:linear-gradient(#6D5BD0,#4F3FA8)"></div><div style="left:0;right:0;top:${sy}px;height:${2.4 * u}px;background:#E4DDFF"></div>`);
   if (c.dau) { AM.noi('i_to'); c.dau = false; }

@@ -15,7 +15,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .v{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
 .v .in{width:100%;height:100%;transform-origin:50% 92%}
 .keo,.cham{pointer-events:auto;cursor:pointer;touch-action:none}
-.keo::before,.cham::before{content:"";position:absolute;inset:-9%}
+.keo::before,.cham::before{content:"";position:absolute;inset:-16%}
 .dang{z-index:50!important}
 .dang .in{filter:none}
 .tay{z-index:90}
@@ -42,8 +42,8 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes vay{from{transform:rotate(-7deg)}to{transform:rotate(10deg)}}
 .v-buom .bw{transform-origin:50px 50px;animation:canh .5s ease-in-out infinite alternate}
 @keyframes canh{to{transform:scaleX(.55)}}
-.sil *{fill:var(--sil,#7D6BB0)!important;stroke:none!important;opacity:1!important;animation:none!important}
-.sil [fill=none]{fill:none!important}.sil .tl{stroke:var(--sil,#7D6BB0)!important}.sil .ar path:first-child{stroke:var(--sil,#7D6BB0)!important}
+.sil{filter:brightness(0) invert(33%) sepia(30%) saturate(1300%) hue-rotate(215deg)}
+
 
 .nay{animation:nay .7s}.lac{animation:lac .5s}.nhun{animation:nhun .5s ease-in-out infinite alternate}.mua{animation:mua .8s ease-in-out infinite}.nhai{animation:nhai .26s 4}.lo{animation:lo 3.2s ease-in-out infinite alternate}.sang{animation:sang .8s ease-in-out infinite alternate}.run{animation:run .16s linear infinite}
 @keyframes nay{0%,100%{transform:none}22%{transform:scale(1.12,.86)}50%{transform:translateY(-16%) scale(.94,1.08)}78%{transform:scale(1.07,.93)}}
@@ -74,9 +74,9 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 /* bảng phủ */
 #phu{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(74,53,96,.55);padding:calc(var(--st) + 12px) calc(var(--sr) + 12px) calc(var(--sb) + 12px) calc(var(--sl) + 12px)}
 #phu.mo{display:grid}
-#phu.t{background:#6A4BA6;overflow:hidden}
+#phu.t{background:radial-gradient(circle at 50% 40%,#9A78E8,#5B3FA6);overflow:hidden}
 .thuong{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*5)}
-.quay{position:absolute;left:50%;top:calc(var(--u)*24);width:calc(var(--u)*150);height:calc(var(--u)*150);margin:calc(var(--u)*-75);z-index:-1;animation:quay 24s linear infinite}
+.quay{border-radius:50%;background:repeating-conic-gradient(rgba(255,224,138,.55) 0 15deg,transparent 15deg 30deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);position:absolute;left:50%;top:calc(var(--u)*24);width:calc(var(--u)*150);height:calc(var(--u)*150);margin:calc(var(--u)*-75);z-index:-1;animation:quay 24s linear infinite}
 @keyframes quay{to{transform:rotate(360deg)}}
 .nd{width:calc(var(--u)*48);height:calc(var(--u)*48);animation:hien .8s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes hien{from{transform:scale(0) rotate(-90deg)}}
@@ -100,7 +100,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .dangiu.giu::before{transform:none;transition:transform 2s linear}
 
 /* kính lỏng */
-.kinh{background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 45%,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(9px) saturate(1.6);backdrop-filter:blur(9px) saturate(1.6);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65),inset 0 3px 5px -1px #fff,inset 0 -7px 12px -5px rgba(255,255,255,.75),inset 5px 0 9px -6px #fff,0 10px 26px -8px rgba(40,30,80,.38)}
+.kinh{background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 45%,rgba(255,255,255,.4));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65),inset 0 3px 5px -1px #fff,inset 0 -7px 12px -5px rgba(255,255,255,.75),inset 5px 0 9px -6px #fff,0 10px 26px -8px rgba(40,30,80,.38)}
 .the-hinh{position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.5) 55%,rgba(255,255,255,.72))}
 .ong{position:absolute;inset:0;border-radius:99px;padding:calc(var(--u)*.9)}
 .ong i{display:block;position:relative;height:100%;min-width:12%;border-radius:99px;background:linear-gradient(#FFE58A,#FFB92E);box-shadow:inset 0 2px 3px #fff;transition:width .4s}
@@ -118,11 +118,12 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .sua{transition:transform .45s}
 .dongnuoc{position:absolute;border-radius:99px;background:repeating-linear-gradient(rgba(255,255,255,.7) 0 8px,transparent 8px 22px),linear-gradient(90deg,#7FD6F6,#4DB7EA);background-size:100% 22px,100% 100%;animation:chay .22s linear infinite}@keyframes chay{to{background-position:0 22px,0 0}}
 /* ảnh của bé: ba nét mặt */
-.be .ah,.be .ac,.be.ha .at,.be.cuoi .at,.be.nham .at{display:none}.be.ha .ah,.be.cuoi .ac,.be.nham .ac{display:block}.sil image{display:none}
+.be .ah,.be .ac,.be.ha .at,.be.cuoi .at,.be.nham .at{display:none}.be.ha .ah,.be.cuoi .ac,.be.nham .ac{display:block}
 
 /* màn hình chính */
+.thanh,.goc,.mong{-webkit-backdrop-filter:blur(9px) saturate(1.6);backdrop-filter:blur(9px) saturate(1.6)}
 .luoi{position:absolute;inset:0;pointer-events:none}
-.o{position:absolute;pointer-events:auto;transition:transform .16s;display:block}.o:active{transform:scale(.94)}
+.o{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.66) 50%,rgba(255,255,255,.82));position:absolute;pointer-events:auto;transition:transform .16s;display:block}.o:active{transform:scale(.94)}
 .o .trong{position:absolute;overflow:hidden;left:6.5%;right:6.5%;top:6%;height:73%;box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(40,30,80,.12)}
 .o .trong>*{position:absolute}
 .o b{position:absolute;left:0;right:0;bottom:0;height:21%;display:grid;place-items:center;font-weight:800;line-height:1;white-space:nowrap}
@@ -141,3 +142,22 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .meo-goc.mo{opacity:1}
 .troi{animation:troi 46s linear infinite alternate}@keyframes troi{to{transform:translateX(26vw)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important}.dangiu *{transition-duration:1.6s!important}}
+/* bọt xà phòng, phản ứng khi ăn */
+.bot3{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 22%,#F4FAFF 45%,#CFE4F8 78%,#B7D3F0);box-shadow:0 1px 3px rgba(60,100,160,.18)}
+.nongmat .hd{filter:sepia(.5) saturate(3) hue-rotate(-28deg)}
+.rung{animation:run .09s linear infinite}
+.nhapnhay{animation:nn .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes nn{to{transform:scale(1.22)}}
+/* ghép bóng */
+.hao{position:absolute;inset:-5%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 35%,rgba(255,255,255,0) 70%)}
+.vo-canh{animation:vc .55s ease-in-out infinite alternate}@keyframes vc{from{transform:scaleX(1)}to{transform:scaleX(.72) translateY(-3%)}}
+.sil,.sil svg{width:100%;height:100%;position:relative}
+/* tô chữ */
+.chontab{display:grid;grid-template-columns:repeat(3,1fr);border-radius:99px;padding:calc(var(--u)*1);font-weight:800;font-size:calc(var(--u)*7)}
+.chontab button{border-radius:99px;line-height:1}.chontab button[aria-pressed=true]{background:#fff;color:#7A4FE0;box-shadow:0 2px 8px rgba(40,30,80,.25)}
+.ochu{font-weight:800;line-height:1;display:grid;place-items:center;transition:transform .15s}.ochu:active{transform:scale(.9)}.ochu i{position:absolute;right:-7%;top:-7%;width:36%;height:36%}
+.giay{position:absolute;background:linear-gradient(#FFFEFA,#FFF4E2);box-shadow:0 10px 26px -8px rgba(110,30,70,.45),inset 0 0 0 5px #fff;touch-action:none;cursor:pointer}.giay canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.matchu{position:absolute;transform:translate(-50%,-50%)}
+.somau{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 110%,rgba(40,20,70,.35),transparent 55%),var(--m);border:calc(var(--u)*1) solid #fff;box-shadow:0 4px 10px -2px rgba(70,20,60,.4);position:relative;overflow:hidden}
+.somau i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 30%),conic-gradient(#F4433F,#FF8A24,#FFC71F,#3FBF5F,#2E8BEA,#8E55E0,#FF6FA6,#F4433F)}
+.nutg{position:absolute;z-index:6;border-radius:50%;padding:calc(var(--u)*1)}.nutg:active{transform:scale(.9)}.nhapnhay2{animation:nn2 .5s ease-in-out infinite alternate}@keyframes nn2{to{transform:scale(1.18)}}
+.kyhieu{font-weight:800;font-size:4.2em;line-height:1;-webkit-text-stroke:.09em #fff;paint-order:stroke fill}

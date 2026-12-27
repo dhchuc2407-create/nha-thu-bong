@@ -8,7 +8,7 @@ const bong = (x, y, w) => `<div style="left:${x - w / 2}px;top:${y - w * .07}px;
 const dat = (x, y, w, h, svg, z = '') => `<div style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;${z}">${svg}</div>`;
 T.nen = nen; T.dat = dat;
 /* đồi cỏ dùng chung */
-const DOI = (y, h = Math.min(M.H - y, 55 * M.u)) => `<div style="left:0;right:0;top:${y + h * .9}px;bottom:0;background:#86C873"></div><div style="left:0;right:0;top:${y - h * .3}px;height:${h * 1.3}px"><svg viewBox="0 0 1000 300" preserveAspectRatio="none">${p('M0 90C160 10 330 20 480 80C640 140 800 20 1000 60V300H0Z', '#A9DB8B')}${p('M0 130C200 70 360 130 560 110C740 90 860 80 1000 120V300H0Z', '#86C873')}<path d="M0 150C200 90 360 150 560 130C740 110 860 100 1000 140" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="9 10" vector-effect="non-scaling-stroke"/></svg></div>`;
+const DOI = (y, h = Math.min(M.H - y, 55 * M.u)) => `<div style="left:0;right:0;top:${y + h * .9}px;bottom:0;background:#86C873"></div><div style="left:0;right:0;top:${y - h * .3}px;height:${h * 1.3}px"><svg viewBox="0 0 1000 300" preserveAspectRatio="none">${p('M0 90C160 10 330 20 480 80C640 140 800 20 1000 60V300H0Z', '#A9DB8B')}${p('M0 130C200 70 360 130 560 110C740 90 860 80 1000 120V300H0Z', '#86C873')}</svg></div>`;
 T.DOI = DOI;
 const troi = (n = 3, dung) => { let s = ''; for (let i = 0; i < n; i++) s += `<div class="${dung ? '' : 'troi'}" style="left:${[4, 58, 32][i]}%;top:${[8, 14, 25][i]}%;width:${[30, 24, 19][i] * M.u}px;height:${[15, 12, 9.5][i] * M.u}px;animation-delay:${-i * 17}s">${may('#fff', .92)}</div>`; return s; };
 T.may = troi;
@@ -42,40 +42,6 @@ T.bong = async c => {
     for (const b of bs) { b.t += d; b.y -= b.vy * d; b.x = b.x0 + Math.sin(b.t * 1.1) * 3 * u; b.r = Math.sin(b.t * .9) * 6; b.ve(); if (b.y < -b.w) { bs.delete(b); b.xoa(); } }
     requestAnimationFrame(v);
   })(t0);
-};
-
-/* ===== 3. GHÉP BÓNG ===== */
-T.hinh = async c => {
-  const s = c.st, u = M.u; if (!s.v) { const bo2 = [['gau', 'truc'][ri(2)], ['heo', 'meo'][ri(2)]], a = tron(HINH.THU).filter(k => !bo2.includes(k)), b = tron(['oto', 'thuyen', 'sao', 'vit', 'hoa', 'tao', 'nam', 'buom', 'non', 'ca', 'trang', 'chuoi']); s.v = [a.slice(0, 2), b.slice(0, 3), a.slice(2, 5), [...b.slice(3, 5), ...a.slice(5, 7)]]; s.i = 0; }
-  san.style.background = '#B9A7E8';
-  const sy = M.H * .5; nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 24 }, (_, i) => `<g transform="translate(${(i % 6) * 180 + (Math.floor(i / 6) % 2) * 90 - 10} ${Math.floor(i / 6) * 150 + 10}) scale(.5)" opacity=".3">${p('M50 9L62 35L90 38L69 57L75 86L50 71L25 86L31 57L10 38L38 35Z', '#fff', 'stroke="#fff" stroke-width="12" stroke-linejoin="round"')}</g>`).join('')}</svg></div>
-<div style="left:0;right:0;top:${sy}px;bottom:0;background:#8E78CF"></div><div style="left:0;right:0;top:${sy}px;height:${3.4 * u}px;background:#FFF6E2"></div><div style="left:0;right:0;top:${sy + 6.4 * u}px;border-top:3px dashed rgba(255,255,255,.55)"></div>`);
-  const ve = k => HINH.THU.includes(k) ? thu(k) : vat(k);
-  for (; s.i < s.v.length; s.i++) {
-    const ds = s.v[s.i], n = ds.length, hai = !M.L && n === 4, cot = hai ? 2 : n;
-    const w = Math.min(M.W / cot * .84, sy * (hai ? .4 : .76), 42 * u), rong = Math.min(M.W, cot * w * 1.5), X = hang(cot, (M.W - rong) / 2, (M.W + rong) / 2);
-    const o = (i, tr) => ({ x: X[i % cot], y: hai ? (tr ? sy * .3 + (i >> 1) * sy * .45 : sy + (M.H - sy) * (.3 + (i >> 1) * .45)) : tr ? sy - w * .5 : sy + (M.H - sy) * .55 });
-    const bo = ds.map((k, i) => { const q = o(i, 1), v = new Vat(ve(k).replace('class="', 'class="sil '), q.x, q.y, w); v.k = k; v.dat({ s: 0 }).toi({ s: 1 }, 400, 'nay', i * 100); return v; });
-    let con = n; if (c.dau) { AM.noi('i_hinh'); c.dau = false; }
-    await new Promise(r => {
-      let ord; do ord = tron(ds); while (n > 1 && ord.every((k, i) => k === ds[i]));
-      const vs = ord.map((k, i) => {
-        const h = o(i, 0), v = new Vat(ve(k), h.x, h.y, w); v.k = k; v.e.style.zIndex = 10; v.dat({ s: 0 }).toi({ s: .92 }, 400, 'nay', 300 + i * 100);
-        keo(v, {
-          tha: async () => {
-            const b = bo.filter(b => !b.day).sort((a, b) => cach(a, v) - cach(b, v))[0];
-            if (b && b.k === k && cach(b, v) < w * .62) {
-              v.khoa = b.day = true; v.e.style.zIndex = 4; await v.toi({ x: b.x, y: b.y, s: 1 }, 200); b.e.style.visibility = 'hidden'; v.dien('nay').mat('cuoi'); AM.fx('dung'); phao(v.x, v.y, 16, 26); AM.noi(k);
-              if (!--con) { goiy(null); await wait(1100); if (!c.ok()) return; vs.forEach(q => q.dien('mua', 0)); khen(); await wait(1600); r(); }
-            } else { if (b && cach(b, v) < w * .62) { AM.fx('sai'); AM.noi('no' + (1 + ri(2))); b.dien('lac', 500); } v.toi({ ...h, s: .92 }, 420); }
-          }
-        }); return v;
-      });
-      goiy(() => { const v = vs.find(q => !q.khoa); return v && [v, bo.find(b => b.k === v.k)]; }); s.vs = [...vs, ...bo];
-    });
-    if (!c.ok()) return; AM.fx('vut'); s.vs.forEach((v, i) => v.toi({ x: v.x - M.W }, 480, 'vao', i * 30).then(() => v.xoa())); await wait(560); if (!c.ok()) return;
-  }
-  c.xong();
 };
 
 /* ===== 4. TRỐN TÌM ===== */

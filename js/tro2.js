@@ -54,15 +54,15 @@ T.dan = async c => {
   san.style.background = '#7A5BB5'; const by = M.H * (M.L ? .4 : .31);
   nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice">${p('M200 0L60 600H420Z', '#fff', 'opacity=".09"')}${p('M800 0L580 600H940Z', '#fff', 'opacity=".09"')}</svg></div>
 <div style="left:0;right:0;top:${by}px;bottom:0;background:#D9925A"></div><div style="left:0;right:0;top:${by}px;height:${1.8 * u}px;background:#F2B981"></div>
-<div style="left:0;right:0;top:0;height:${13 * u}px"><svg viewBox="0 0 1000 100" preserveAspectRatio="none">${p('M0 0H1000V46' + Array.from({ length: 10 }, (_, i) => `Q${950 - i * 100} 130 ${900 - i * 100} 46`).join('') + 'Z', '#EF5A47')}<path d="M0 30H1000" stroke="#FFD9A0" stroke-width="3" stroke-dasharray="9 9" vector-effect="non-scaling-stroke"/></svg></div>`);
-  const bn = s.b || (s.b = tron(['ech', 'khi', 'cuu', 'meo', 'ga', 'gau', 'heo']).slice(0, 4)), aw = Math.min(M.W / 4.9, 34 * u, (by - 12 * u) * .95);
+<div style="left:0;right:0;top:0;height:${13 * u}px"><svg viewBox="0 0 1000 100" preserveAspectRatio="none">${p('M0 0H1000V46' + Array.from({ length: 10 }, (_, i) => `Q${950 - i * 100} 130 ${900 - i * 100} 46`).join('') + 'Z', '#EF5A47')}</svg></div>`);
+  const bn = s.b || (s.b = tron(['ech', 'khi', 'tho', 'meo', 'ga', 'gau', 'heo']).slice(0, 4)), aw = Math.min(M.W / 4.9, 34 * u, (by - 12 * u) * .95);
   const ban = bn.map((k, i) => { const X = hang(4, M.W / 2 - aw * 2.4, M.W / 2 + aw * 2.4), a = new Vat(thu(k), X[i], by + 1.5 * u - aw * .52, aw, aw * 1.2); a.e.style.zIndex = 2; return a; });
   /* đàn: thanh đứng khi màn ngang, thanh nằm khi màn dọc */
   const vu = M.L ? { w: Math.min(M.W * .9, 170 * u), h: M.H - by - 7 * u } : { w: M.W * .92, h: M.H - by - 11 * u }, cy = by + (M.L ? 4.5 : 6) * u + vu.h / 2;
   const khung = new Vat(`<svg viewBox="0 0 ${vu.w} ${vu.h}">${M.L ? p(`M0 ${vu.h * .14}L${vu.w} ${vu.h * .26}V${vu.h * .36}L0 ${vu.h * .26}ZM0 ${vu.h * .76}L${vu.w} ${vu.h * .64}V${vu.h * .74}L0 ${vu.h * .88}Z`, '#8A5A2B') : p(`M${vu.w * .14} 0L${vu.w * .24} 0L${vu.w * .34} ${vu.h}H${vu.w * .26}ZM${vu.w * .86} 0H${vu.w * .76}L${vu.w * .66} ${vu.h}H${vu.w * .74}Z`, '#8A5A2B')}</svg>`, M.W / 2, cy, vu.w, vu.h); khung.e.style.zIndex = 5;
   const th = NOT.map((n, i) => {
     const f = 1 - i * .052, bw = M.L ? vu.w / 8 * .88 : vu.w * f, bh = M.L ? vu.h * f : vu.h / 8 * .87, x = M.L ? M.W / 2 - vu.w / 2 + vu.w * (i + .5) / 8 : M.W / 2, y = M.L ? cy : cy - vu.h / 2 + vu.h * (i + .5) / 8, r = Math.min(bw, bh) * .3;
-    const v = new Vat(`<svg viewBox="0 0 ${bw} ${bh}"><rect width="${bw}" height="${bh}" rx="${r}" fill="${MD[i]}"/><path d="${M.L ? `M${bw * .74} 0H${bw - r}Q${bw} 0 ${bw} ${r}V${bh - r}Q${bw} ${bh} ${bw - r} ${bh}H${bw * .74}Z` : `M0 ${bh * .72}H${bw}V${bh - r}Q${bw} ${bh} ${bw - r} ${bh}H${r}Q0 ${bh} 0 ${bh - r}Z`}" fill="#40204a" opacity=".14"/><rect x="${r * .5}" y="${r * .5}" width="${bw - r}" height="${bh - r}" rx="${r * .7}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.6" stroke-dasharray="7 7"/>${(M.L ? [[bw / 2, bh * .14], [bw / 2, bh * .86]] : [[bw * .1, bh / 2], [bw * .9, bh / 2]]).map(a => el(...a, u * 1.5, u * 1.5, '#fff', 'opacity=".9"')).join('')}</svg>`, x, y, bw, bh, 'thanh'); v.e.style.zIndex = 6; v.e.dataset.i = i; v.e.style.pointerEvents = 'auto'; return v;
+    const v = new Vat(`<svg viewBox="0 0 ${bw} ${bh}"><rect width="${bw}" height="${bh}" rx="${r}" fill="${MD[i]}"/><path d="${M.L ? `M${bw * .74} 0H${bw - r}Q${bw} 0 ${bw} ${r}V${bh - r}Q${bw} ${bh} ${bw - r} ${bh}H${bw * .74}Z` : `M0 ${bh * .72}H${bw}V${bh - r}Q${bw} ${bh} ${bw - r} ${bh}H${r}Q0 ${bh} 0 ${bh - r}Z`}" fill="#40204a" opacity=".14"/><rect x="${r * .45}" y="${r * .4}" width="${M.L ? bw * .26 : bw - r * .9}" height="${M.L ? bh - r * .8 : bh * .26}" rx="${Math.min(bw, bh) * .13}" fill="#fff" opacity=".34"/>${(M.L ? [[bw / 2, bh * .14], [bw / 2, bh * .86]] : [[bw * .1, bh / 2], [bw * .9, bh / 2]]).map(a => el(...a, u * 1.5, u * 1.5, '#fff', 'opacity=".9"')).join('')}</svg>`, x, y, bw, bh, 'phim'); v.e.style.zIndex = 6; v.e.dataset.i = i; v.e.style.pointerEvents = 'auto'; return v;
   });
   const sao = new Vat(vat('sao'), -99, -99, 13 * u); sao.i.classList.add('sang'); sao.e.style.zIndex = 9;
   let bai = BAI[s.i % 2], xg = false;
@@ -74,7 +74,7 @@ T.dan = async c => {
   };
   const het = async () => { xg = true; goiy(null); sao.toi({ s: 0 }, 200); s.i++; s.j = 0; await wait(500); if (!c.ok()) return; AM.fx('xong'); ban.forEach(a => a.mat('cuoi').dien('mua', 0)); phao(M.W / 2, M.H * .4, 60, 75); AM.noi('dan2'); await wait(2800); if (!c.ok()) return; if (s.i >= 2) return c.xong(); ban.forEach(a => { a.mat(''); a.i.classList.remove('mua'); }); bai = BAI[s.i % 2]; sao.dat({ s: 1 }); xg = false; chi(); goiy(gy); };
   const gy = () => [{ x: sao.x, y: sao.y }], cu = {};
-  const tim = ev => { const e = document.elementFromPoint(ev.clientX, ev.clientY), q = e && e.closest('.thanh'); return q ? +q.dataset.i : -1; };
+  const tim = ev => { const e = document.elementFromPoint(ev.clientX, ev.clientY), q = e && e.closest('.phim'); return q ? +q.dataset.i : -1; };
   const g = document.createElement('div'); th.forEach(v => { v.e.style.touchAction = 'none'; v.e.addEventListener('pointerdown', ev => { ev.preventDefault(); try { v.e.releasePointerCapture(ev.pointerId); } catch (_) {} const i = +v.e.dataset.i; cu[ev.pointerId] = i; danh(i); }); });
   const mv = ev => { if (!(ev.pointerId in cu)) return; const i = tim(ev); if (i !== cu[ev.pointerId]) { cu[ev.pointerId] = i; if (i >= 0) danh(i); } }, up = ev => { delete cu[ev.pointerId]; };
   window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); c.don.push(() => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); });
@@ -94,17 +94,19 @@ const TR = [
   R('M150 12C196 46 204 108 196 178H104C96 108 104 46 150 12Z') + R('M150 12C176 30 188 56 194 84H106C112 56 124 30 150 12Z') + C(150, 122, 25) + C(150, 122, 14) + R('M104 130C72 146 62 180 64 214L106 186Z') + R('M196 130C228 146 238 180 236 214L194 186Z') + R('M112 178H188V200H112Z') + R('M122 200H178C180 236 164 252 150 284C136 252 120 236 122 200Z') + R('M136 200H164C164 222 156 234 150 250C144 234 136 222 136 200Z') + C(44, 66, 13) + C(258, 58, 17) + C(254, 256, 11),
   R('M88 150H212L156 288Q150 296 144 288Z') + R('M82 134H218Q230 134 230 146Q230 160 216 160H84Q70 160 70 146Q70 134 82 134Z') + R('M80 134C52 122 60 78 98 82C130 84 130 134 104 134Z') + R('M220 134C248 122 240 78 202 82C170 84 170 134 196 134Z') + R('M100 134C92 92 102 48 150 48C198 48 208 92 200 134Z') + C(150, 32, 17) + N('M108 200L176 240M196 192L130 254M150 160L190 206M150 160L98 176') + mat2(134, 166, 98, 6) + N('M140 112Q150 122 160 112')
 ];
-const BUTCHI = m => `<svg viewBox="0 0 100 100">${el(50, 52, 44, 44, '#40204a', 'opacity=".16"')}${el(50, 48, 44, 44, m)}${p('M94 48A44 44 0 0 1 8 62Q52 86 94 48Z', '#40204a', 'opacity=".14"')}${st('M50 13a35 35 0 1 1 0 70a35 35 0 1 1 0 -70', '#fff', .75, 3)}</svg>`;
+const BUTCHI = m => `<div class="somau" style="--m:${m}"></div>`;
 T.mau = async c => {
   const s = c.st, u = M.u; if (!s.v) { s.v = tron(TR.map((_, i) => i)); s.i = 0; s.to = {}; s.m = 'do'; }
-  san.style.background = '#4FAFA5';
+  san.style.background = 'linear-gradient(160deg,#8EDCF2,#7FA4F2)';
   nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i % 8) * 140 + (Math.floor(i / 8) % 2) * 70}" cy="${Math.floor(i / 8) * 140 + 20}" r="20" fill="#fff" opacity=".09"/>`).join('')}</svg></div>`);
   const ms = Object.keys(MAU), cx = M.L ? Math.min(M.W * .43, M.W - 26 * u - M.H * .5) : M.W / 2, z = M.L ? Math.min(M.H * .93, M.W * .66) : M.W * .92, cy = M.L ? M.H / 2 : Math.max(18 * u + z / 2, M.H * .43);
   const giay = new Vat('', cx, cy, z); giay.e.style.pointerEvents = 'auto';
   const pz = M.L ? Math.min(M.H / 4.3, (M.W - cx - z / 2) / 2.25, 24 * u) : Math.min(M.W / 4.5, (M.H - cy - z / 2) / 2.2, 24 * u);
   const vtri = i => M.L ? { x: (cx + z / 2 + M.W) / 2 + (i % 2 ? .55 : -.55) * pz, y: M.H / 2 + (Math.floor(i / 2) - 1.5) * pz * 1.03 } : { x: M.W / 2 + (i % 4 - 1.5) * pz * 1.08, y: (cy + z / 2 + M.H) / 2 + (i < 4 ? -.53 : .53) * pz };
   const chon = k => { s.m = k; bs.forEach((b, i) => { b.toi({ s: ms[i] === k ? 1.14 : .84 }, 200, 'nay'); }); };
-  const bs = ms.map((k, i) => { const q = vtri(i), b = new Vat(BUTCHI(MAU[k]), q.x, q.y, pz); cham(b, () => { chon(k); AM.fx('cham'); AM.noi('m_' + k); b.dien('nay'); }); return b; }); chon(s.m);
+  const bs = ms.map((k, i) => { const q = vtri(i), b = new Vat(BUTCHI(MAU[k]), q.x, q.y, pz); cham(b, () => { chon(k); AM.fx('cham'); AM.noi('m_' + k); b.dien('nay'); }); /* kéo màu thả vào tranh cũng tô được */
+    b.e.addEventListener('pointerdown', () => { window.addEventListener('pointerup', ev => { const e = document.elementFromPoint(ev.clientX, ev.clientY), r = e && e.closest('[data-r]'); if (!r || !c.ok()) return; chon(k); r.dispatchEvent(new PointerEvent('pointerdown', { clientX: ev.clientX, clientY: ev.clientY, cancelable: true })); }, { once: true }); });
+    return b; }); chon(s.m);
   let xg = false;
   /* tìm một điểm của vùng không bị vùng khác che */
   const ho = e => { const r = e.getBoundingClientRect(); for (const n of [2, 6, 12]) for (let i = 1; i < n; i++) for (let j = 1; j < n; j++) { const x = r.left + r.width * i / n, y = r.top + r.height * j / n; if (document.elementFromPoint(x, y) === e) return { x, y }; } };
