@@ -32,6 +32,7 @@ function noise({ t = 0, d = .2, v = .3, f = 1200, q = 1, to = 0, type = 'bandpas
   env(g, n, a, d, v); s.connect(b).connect(g).connect(sfx); s.start(n, Math.random()); s.stop(n + a + d + .05);
 }
 const FX = {
+  trongcai: () => keu('trongcai', 1.5), tang: () => keu('tang', 1.1), chum: () => keu('chum', .6), no: () => { noise({ d: .5, v: .5, f: 700, to: 120, q: .5 }); tone(120, { d: .35, v: .4, to: 45 }); for (let i = 0; i < 6; i++) noise({ t: .15 + Math.random() * .5, d: .05, v: .12, f: 4200, q: 2 }); },
   cham: () => keu('cham', .7), tha: () => keu('tha', .7), vui: () => keu('vui', .6), nhan: () => keu('nhan', .8), lapp: () => keu('lapp', .5), vo: () => keu('vo', .55), uong: () => keu('uong', 1), danh: () => keu('danh', .8), rot: () => keu('rot', .5), chim: () => keu('chim', .4), nhogiot: () => keu('nhogiot', .6),
   ...Object.fromEntries(['cho', 'meo', 'bo', 'heo', 'ech', 'gatrong', 'cuu', 'ga'].map(k => ['t_' + k, () => keu('t_' + k, .6)])),
   pop: () => { const f = 380 + Math.random() * 320; tone(f, { d: .1, v: .55, to: f * 2.4 }); noise({ d: .05, v: .25, f: 2600 }); },
@@ -68,12 +69,14 @@ async function lich() {
   if (tNext < ac.currentTime + .05) tNext = ac.currentTime + .1; const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = b; n.connect(g).connect(nhac); n.start(tNext); tNext += TI[k][1]; nguon.push([n, g]); if (nguon.length > 2) nguon.shift();
 }
 function vol(v, s = .25) { if (ac) { nhac.gain.cancelScheduledValues(ac.currentTime); nhac.gain.setTargetAtTime(v, ac.currentTime, s); } }
-let nen = false; const MUC = .42;
+let nen = false, MUC = .42;
 const AM = window.AM = {
   S, mo, go, co: k => !!(V[S.ai] && V[S.ai][k]),
   /* đổi giọng đọc: 1, 2 hoặc 3; mỗi giọng một tệp, chỉ tải khi cần */
   ai(n) { S.ai = n; return tai[n] = tai[n] || new Promise(r => { const e = document.createElement('script'); e.src = 'js/voice-' + n + '.js'; e.onload = e.onerror = () => r(); document.head.append(e); }); }, fx: k => { mo(); FX[k] && FX[k](); },
-  nen(on, k) { nen = on; if (k) bai = k; clearInterval(timer); timer = 0; const ok = on && S.nhac; vol(ok ? MUC : 0); if (ok) { timer = setInterval(lich, 200); lich(); } else if (ac) ngung(.3); },
+  /* chỉnh to nhỏ của nhạc nền cho riêng một trò; nen() đưa về mức thường */
+  to(v) { MUC = v; if (nen && S.nhac) vol(v); },
+  nen(on, k) { MUC = .42; nen = on; if (k) bai = k; clearInterval(timer); timer = 0; const ok = on && S.nhac; vol(ok ? MUC : 0); if (ok) { timer = setInterval(lich, 200); lich(); } else if (ac) ngung(.3); },
   /* đọc một câu; trả về promise khi đọc xong. Câu mới cắt câu cũ. */
   async noi(k) {
     AM.im(); const my = AM.im.n; const b64 = V[S.ai] && V[S.ai][k], kk = S.ai + k;

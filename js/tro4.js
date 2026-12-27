@@ -36,7 +36,7 @@ const bep = by => {
 };
 
 T.an = async c => {
-  const s = c.st, u = M.u; if (!s.ds) { const buoc = tron(['xay', 'nen', 'danh']); s.ds = ['be', ...tron(HINH.THU.filter(k => k !== 'be')).slice(0, 2)].map((k, i) => ({ k, sau: buoc[i] })); s.i = 0; s.qua = []; }
+  const s = c.st, u = M.u; if (!s.ds) { const buoc = tron(['xay', 'nen', 'danh']); s.ds = tron(['be', ...T.moi('b_an', HINH.THU.filter(k => k !== 'be'), 2)]).map((k, i) => ({ k, sau: buoc[i] })); s.i = 0; s.qua = []; }
   taiAnh([...Object.values(MON).flat(), 'banhkem', 'banchai']);
   const by = M.H * (M.L ? .62 : .6), cao = (M.L ? 78 : 88) * u; bep(by);
   const kh = Math.min(M.H - by - 6 * u, M.L ? 34 * u : 58 * u), kw = Math.min(M.W * .95, M.L ? 150 * u : 95 * u), ky = by + (M.H - by) / 2 + u, kay = document.createElement('div');

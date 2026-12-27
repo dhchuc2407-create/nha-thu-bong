@@ -5,7 +5,6 @@ const el = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry
 const p = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`;
 
 /* ===== THÚ BÔNG, khung -20 -44 240 288. l sáng, c chính, d tối, b bụng; e = [mắt trái, mắt phải, y] và my = miệng, theo khung ảnh đầu 250 ===== */
-const BODY = 'M100 128C142 128 160 164 158 198C156 226 134 234 100 234C66 234 44 226 42 198C40 164 58 128 100 128Z';
 const X = q => (-2.5 + .82 * q).toFixed(1), Y = q => (-31 + .82 * q).toFixed(1);
 /* mắt to long lanh, chớp được; ez là mắt cười */
 const mat = (x1, x2, y, r = 9.6) => `<g class="ey">${[x1, x2].map(x => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.22}" fill="url(#g-mat)"/><circle cx="${+x + r * .32}" cy="${y - r * .48}" r="${r * .38}" fill="#fff"/><circle cx="${x - r * .34}" cy="${+y + r * .52}" r="${r * .19}" fill="#fff" opacity=".8"/>`).join('')}</g><g class="ez" fill="none" stroke="#33203C" stroke-width="5.4" stroke-linecap="round">${[x1, x2].map(x => `<path d="M${x - 10} ${+y + 4}Q${x} ${y - 10} ${+x + 10} ${+y + 4}"/>`).join('')}</g>`;
@@ -28,25 +27,20 @@ const T = {
   tho: { l: '#FFFFFF', c: '#ECE7F6', d: '#B8ACD6', b: '#FFD3DF', e: [97, 153, 143], my: 180, tail: 2, ck: [46, 106] },
   cao: { l: '#FF9E3D', c: '#FA7E1E', d: '#CF4A17', b: '#FFE6CC', e: [92, 158, 143], my: 181, tail: 4, mw: .9, ck: [50, 108] },
   chuot: { l: '#FFC79A', c: '#F8A973', d: '#DE7853', b: '#FFE6D2', e: [92, 158, 150], my: 191, tail: 1, mw: .85, ck: [46, 114] },
-  ga: { l: '#FFE873', c: '#FFCB2E', d: '#F08C1D', b: '#FFF2B0', e: 0, my: 0, ve: () => `<g class="hd">${p('M92 14C74 -4 82 -24 95 -16C98 -32 118 -28 113 -13C128 -14 126 4 108 14Z', 'url(#g-ga)')}${el(100, 78, 84, 74, 'url(#g-ga)')}${el(74, 38, 26, 15, '#fff', 'opacity=".35" transform="rotate(-24 74 38)"')}${cheeks('', 52, 100)}${mat(68, 132, 78, 11)}<path class="mc" d="M80 98Q100 82 120 98Q100 116 80 98Z" fill="url(#g-mo)"/><path class="mc" d="M80 98Q100 104 120 98Q100 116 80 98Z" fill="#D95B12"/><g class="mo"><path d="M79 98Q100 74 121 98Z" fill="url(#g-mo)"/><path d="M80 98H120Q118 124 100 124Q82 124 80 98Z" fill="#D95B12"/><path d="M86 99H114Q111 117 100 117Q89 117 86 99Z" fill="#8C2F45"/></g></g>`, my2: 106 }
+  ga: { l: '#FFE873', c: '#FFCB2E', d: '#F08C1D', b: '#FFF2B0', e: 0, my: 0, ve: () => `<g class="hd"><image href="img/h-ga.webp" x="-10" y="-50" width="220" height="220"/>${cheeks('', 52, 100)}${mat(68, 132, 78, 11)}<image class="mc" href="img/m-ga.webp" x="70" y="74" width="60" height="60"/><image class="mo" href="img/m-ga-ha.webp" x="70" y="74" width="60" height="60"/></g>`, my2: 106 }
 };
 /* BÉ: bộ đồ khủng long, mặt là ảnh trong window.BE (t thường, h há miệng, c cười); không có ảnh thì vẽ mặt */
 T.be = { l: '#8BDCFB', c: '#45B4EA', d: '#2272C8', b: '#FFF3CF', tail: 1, my: 119, nx: 0, ve: () => {
-  const B = window.BE, gai = [[30, 58, -58], [62, 26, -28], [100, 14, 0], [138, 26, 28], [170, 58, 58]].map(g => `<g transform="translate(${g[0]} ${g[1]}) rotate(${g[2]})">${p('M-17 12Q-8 -24 0 -26Q8 -24 17 12Z', 'url(#g-gai)')}${p('M4 12Q6 -14 0 -26Q8 -24 17 12Z', '#40204a', 'opacity=".12"')}</g>`).join('');
-  const H = 'M100 14C154 14 182 50 182 92C182 134 150 160 100 160C50 160 18 134 18 92C18 50 46 14 100 14Z';
+  const B = window.BE;
   const matBe = B && B.t ? [['at', B.t], ['ah', B.h || B.c || B.t], ['ac', B.c || B.t]].map(a => `<image class="${a[0]}" href="${a[1]}" x="48" y="27" width="104" height="124"/>`).join('') :
     p('M50 78C50 40 74 27 100 27C126 27 150 40 150 78C140 62 128 58 118 48C104 62 74 60 50 78Z', '#3A2A2A') + cheeks('#FF7F98', 34, 112) + mat(77, 123, 92) + el(100, 105, 4, 3, '#E9A27C') + mouth(117);
-  return `<g class="hd">${gai}${p(H, 'url(#g-be)')}${p('M18 92C18 134 50 160 100 160C150 160 182 134 182 92C178 126 146 148 100 148C54 148 22 126 18 92Z', '#40204a', 'opacity=".1"')}${p('M40 56C52 36 74 26 98 25C80 31 58 42 46 64C42 70 36 66 40 56Z', '#fff', 'opacity=".3"')}${el(100, 89, 57, 67, 'url(#g-vien)')}${el(100, 89, 52, 62, '#FFDDBF')}${matBe}</g>`; } };
-const TOI = { 1: 'M150 212C182 214 200 196 192 168', 3: 'M150 208C168 212 176 200 166 194C158 190 156 204 170 204C182 204 188 192 184 184', 4: 'M146 214C176 222 200 204 196 172' };
+  return `<g class="hd"><image href="img/h-be.webp" x="-10" y="-50" width="220" height="220"/>${matBe}</g>`; } };
 /* o: {cls, noBody, tran} */
 const thu = (k, o = {}) => {
-  const a = T[k], g = `url(#g-${k})`;
-  const body = `<g class="bd">${a.tail === 2 ? el(158, 208, 17, 17, a.b) : a.tail ? `<path class="tl" d="${TOI[a.tail]}" fill="none" stroke="${a.d}" stroke-width="${a.tail === 4 ? 30 : a.tail === 3 ? 7 : 14}" stroke-linecap="round"/>` : ''}
-${p(BODY, g)}${el(100, 196, 36, 33, a.b)}${el(94, 184, 22, 14, '#fff', 'opacity=".35"')}${a.van ? p('M46 176Q58 178 64 186Q54 190 43 188ZM154 176Q142 178 136 186Q146 190 157 188ZM43 202Q56 202 61 208Q52 214 45 212ZM157 202Q144 202 139 208Q148 214 155 212Z', '#3A2F5C') : ''}${a.dom ? el(56, 178, 13, 16, a.dom) + el(146, 212, 12, 13, a.dom) : ''}
-${el(70, 229, 25, 14, g)}${el(130, 229, 25, 14, g)}${el(66, 224, 11, 5, '#fff', 'opacity=".28"')}${el(126, 224, 11, 5, '#fff', 'opacity=".28"')}
-<g class="ar l"><path d="M60 158C46 166 37 178 35 193" fill="none" stroke="${a.c}" stroke-width="26" stroke-linecap="round"/><path d="M55 156C43 163 34 174 31 188" fill="none" stroke="${a.l}" stroke-width="8" stroke-linecap="round" opacity=".75"/></g>
-<g class="ar r"><path d="M140 158C154 166 163 178 165 193" fill="none" stroke="${a.c}" stroke-width="26" stroke-linecap="round"/><path d="M137 154C149 160 158 170 162 182" fill="none" stroke="${a.l}" stroke-width="8" stroke-linecap="round" opacity=".6"/></g></g>`;
-  const head = a.ve ? a.ve() : `<g class="hd"><image href="img/d-${a.hd || k}.webp" x="-2.5" y="-31" width="205" height="205"/>${cheeks('', ...(a.ck || [54, 96]))}${a.e ? mat(+X(a.e[0]), +X(a.e[1]), +Y(a.e[2])) : `<g class="ey">${[59, 141].map(x => `${el(x, 30, 13.5, 14.5, 'url(#g-mat)')}${el(x + 4, 24, 5, 5, '#fff')}${el(x - 5, 37, 2.2, 2.2, '#fff')}`).join('')}</g><g class="ez">${[59, 141].map(x => el(x, 30, 23, 23, '#3FD593') + `<path d="M${x - 13} 35Q${x} 18 ${x + 13} 35" fill="none" stroke="#33203C" stroke-width="5.4" stroke-linecap="round"/>`).join('')}</g>`}${mouth(+Y(a.my), a.mw || 1, a.kin)}</g>`;
+  const a = T[k];
+  const im = (n, x, y, w) => `<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`, tayA = im('a-' + k, 0, 135, 80);
+  const body = `<g class="bd">${a.tail ? `<g class="tl">${im('u-' + k, 120, 145, 90)}</g>` : ''}${im('b-' + k, 20, 100, 160)}<g class="ar l">${tayA}</g><g class="ar r"><g transform="translate(200 0) scale(-1 1)">${tayA}</g></g></g>`;
+  const head = a.ve ? a.ve() : `<g class="hd"><image href="img/d-${a.hd || k}.webp" x="-2.5" y="-31" width="205" height="205"/>${cheeks('', ...(a.ck || [54, 96]))}${a.e ? mat(+X(a.e[0]), +X(a.e[1]), +Y(a.e[2])) : `<g class="ey">${[59, 141].map(x => `${el(x, 30, 13.5, 14.5, 'url(#g-mat)')}${el(x + 4, 24, 5, 5, '#fff')}${el(x - 5, 37, 2.2, 2.2, '#fff')}`).join('')}</g><g class="ez">${[59, 141].map(x => el(x, 30, 25.5, 25.5, '#3FD593') + `<path d="M${x - 13} 35Q${x} 18 ${x + 13} 35" fill="none" stroke="#33203C" stroke-width="5.4" stroke-linecap="round"/>`).join('')}</g>`}${mouth(+Y(a.my), a.mw || 1, a.kin)}</g>`;
   return `<svg class="thu ${k} ${o.cls || ''}" viewBox="${o.vb || '-20 -44 240 288'}" aria-hidden="true">${o.noBody ? '' : el(100, 238, 70, 8, '#40204a', 'opacity=".18" class="gs"') + body}${head}</svg>`;
 };
 const dau = (k, cls) => thu(k, { noBody: 1, vb: '-22 -44 244 206', cls });
@@ -64,6 +58,9 @@ const vat = (k, c, cls = '') => `<svg class="vat v-${k} ${cls}" viewBox="-4 -4 1
 
 /* ===== CẢNH ===== */
 const may = (c = '#fff', o = 1) => `<svg viewBox="0 0 200 100" class="may" opacity="${o}" aria-hidden="true">${p('M30 92C4 92 0 60 26 56C24 30 58 18 74 36C88 6 136 10 138 44C166 34 192 52 186 74C182 90 170 92 160 92Z', 'url(#g-may)')}</svg>`;
+/* đồ dựng 3D (cong-cu/do3d.py): ảnh rộng hơn khung 6% mỗi bên */
+const do3a = (k, W, H) => `<image href="img/${k}.webp" x="${-.06 * W}" y="${-.06 * H}" width="${1.12 * W}" height="${1.12 * H}"/>`;
+const do3 = (k, W, H, them = '') => `<svg viewBox="0 0 ${W} ${H}" style="overflow:visible" aria-hidden="true">${do3a(k, W, H)}${them}</svg>`;
 const cay = () => `<svg viewBox="0 0 100 160" aria-hidden="true"><image href="img/cayxanh.webp" x="-26" y="4" width="152" height="156" preserveAspectRatio="none"/></svg>`;
 const doi = (w, h, d, c, extra = '') => `<svg class="lop" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${p(d, c)}${extra}</svg>`;
 
@@ -75,5 +72,5 @@ ${cau('g-mat', '#6B4A78', '#2A1733', '#160A1E', .4, .8, .9)}${cau('g-mieng', '#B
 /* tải trước để kéo thả không bị trống hình */
 const taiAnh = ks => ks.forEach(k => { const i = new Image(); i.src = anh(k); }); Object.keys(T).forEach(k => { if (!T[k].ve) { const i = new Image(); i.src = `img/d-${T[k].hd || k}.webp`; } });
 
-window.HINH = { thu, dau, vat, can, may, cay, doi, st, el, p, taiAnh, MIENG, THU: Object.keys(T), VAT };
+window.HINH = { do3, do3a, anh, thu, dau, vat, can, may, cay, doi, st, el, p, taiAnh, MIENG, THU: Object.keys(T), VAT };
 })();

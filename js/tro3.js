@@ -3,12 +3,11 @@
 const { M, Vat, keo, cham, goiy, phao, khen, cach, wait, tron, ri, rnd, hang, san } = K, { thu, dau, vat, cay, st, p, el } = HINH, T = TRO, { nen, dat, DOI } = T;
 
 /* ===== 9. LẬT HÌNH ===== */
-const LUNG = `<svg viewBox="0 0 100 100"><rect x="2" y="5" width="96" height="94" rx="17" fill="#40204a" opacity=".18"/><rect x="2" y="1" width="96" height="94" rx="17" fill="#F0932B"/>${st('M20 9H80Q90 9 90 19V77Q90 87 80 87H20Q10 87 10 77V19Q10 9 20 9Z', '#fff', .85, 2.6)}<g transform="translate(24 22) scale(.52)">${HINH.vat('sao').replace(/<svg[^>]*>|<\/svg>/g, '')}</g></svg>`;
-const MAT = (k, i) => `<svg viewBox="0 0 100 100" style="position:absolute;inset:0"><rect x="2" y="5" width="96" height="94" rx="17" fill="#40204a" opacity=".18"/><rect x="2" y="1" width="96" height="94" rx="17" fill="#fff"/><rect x="9" y="8" width="82" height="80" rx="11" fill="${['#FFE3A6', '#CDEFF5', '#FFD3DE', '#D9F2C8'][i % 4]}"/></svg><div style="position:absolute;inset:14% 13% 18%">${dau(k)}</div>`;
+const LUNG = HINH.do3('lung', 100, 100);
+const MAT = (k, i) => `<svg viewBox="0 0 100 100" style="position:absolute;inset:0"><rect x="2" y="5" width="96" height="94" rx="17" fill="#40204a" opacity=".18"/><rect x="2" y="1" width="96" height="94" rx="17" fill="#fff"/><rect x="9" y="8" width="82" height="80" rx="11" fill="${['#FFE3A6', '#CDEFF5', '#FFD3DE', '#D9F2C8'][i % 4]}"/></svg><div style="position:absolute;inset:14% 13% 18%">${HINH.THU.includes(k) ? dau(k) : vat(k)}</div>`;
 T.lat = async c => {
-  const s = c.st, u = M.u; if (!s.v) { const a = tron(HINH.THU); s.v = [a.slice(0, 2), a.slice(2, 5), a.slice(5, 8)].map(x => tron([...x, ...x])); s.i = 0; s.xong = {}; }
-  san.style.background = 'linear-gradient(160deg,#5FD3C4,#3E8FD8)';
-  nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 28 }, (_, i) => `<path d="M${(i % 7) * 160 + (Math.floor(i / 7) % 2) * 80} ${Math.floor(i / 7) * 160 + 10}l34 34l-34 34l-34 -34Z" fill="#fff" opacity=".09"/>`).join('')}</svg></div>`);
+  const s = c.st, u = M.u; if (!s.v) { const a = tron(HINH.THU); s.v = [a.slice(0, 2), a.slice(2, 5), s.vat = T.moi('lat', ['khunglong', 'caheo', 'cavoi', 'kylan', 'rua', 'cu', 'tenlua', 'gaubong', 'kemly', 'huou', 'canhcut', 'vit', 'oto', 'thuyen', 'cahe', 'voi', 'buom1', 'buom4', 'buom6'], 3)].map(x => tron([...x, ...x])); s.i = 0; s.xong = {}; }
+  T.phong(T.canhMoi(s, 'lat', ['bien', 'dongco', 'keo', 'rung', 'vutru', 'phong', 'ruoc']), 1);
   if (c.dau) { AM.noi('i_lat'); c.dau = false; }
   for (; s.i < s.v.length; s.i++) {
     const ds = s.v[s.i], n = ds.length, cot = M.L ? (n === 4 ? (M.W / M.H > 1.6 ? 4 : 2) : 3) : 2, hg = n / cot, w = Math.min((M.W - 36 * u * (M.L ? 1 : .2)) / cot * .9, (M.H - (M.L ? 6 : 34) * u) / hg * .92, 46 * u), X = hang(cot, M.W / 2 - w * 1.1 * cot / 2, M.W / 2 + w * 1.1 * cot / 2), cy = M.H / 2 + (M.L ? 0 : 6 * u), Y = hang(hg, cy - w * 1.08 * hg / 2, cy + w * 1.08 * hg / 2);
@@ -18,12 +17,12 @@ T.lat = async c => {
         v.lat = async ng => { v.ngua = ng; v.i.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.04)' }], { duration: 130, easing: 'ease-in' }); await wait(125); m(); v.i.animate([{ transform: 'scaleX(.04)' }, { transform: 'scaleX(1)' }], { duration: 160, easing: 'ease-out' }); };
         cham(v, async () => {
           if (ban || v.ngua) return; AM.fx('vut');
-          if (!mo) { mo = v; v.lat(1); AM.noi(k); return; }
+          if (!mo) { mo = v; v.lat(1); AM.noi(k.replace(/\d$/, '')); return; }
           ban = true; const a = mo; mo = null; await v.lat(1); await wait(250); if (!c.ok()) return;
           if (a.k === k) {
             con--; AM.fx('dung'); [a, v].forEach(q => { q.mat('cuoi').dien('nay'); phao(q.x, q.y, 14, 24); }); if (con) { AM.noi('lat'); await wait(600); ban = false; }
             else { goiy(null); khen(); await wait(700); if (!c.ok()) return; vs.forEach(q => q.dien('mua', 0)); phao(M.W / 2, M.H / 2, 44, 70); await wait(1900); r(); }
-          } else { AM.noi(k); await wait(1200); if (!c.ok()) return; await Promise.all([a.lat(0), v.lat(0)]); ban = false; }
+          } else { AM.noi(k.replace(/\d$/, '')); await wait(1200); if (!c.ok()) return; await Promise.all([a.lat(0), v.lat(0)]); ban = false; }
         }); return v;
       }); s.vs = vs;
       (async () => { await wait(n === 4 ? 2300 : 2900); if (!c.ok()) return; AM.fx('vut'); await Promise.all(vs.map(v => v.lat(0))); await wait(200); ban = false; })();
@@ -35,16 +34,14 @@ T.lat = async c => {
 };
 
 /* ===== 10. HỨNG QUẢ ===== */
-const GIO = k => `<div style="position:absolute;left:19%;top:0;width:62%;height:76%">${thu(k)}</div><svg viewBox="0 0 200 110" style="position:absolute;left:0;bottom:0;height:46%">${p('M10 22H190L172 96Q169 108 156 108H44Q31 108 28 96Z', '#D9963F')}${p('M22 74H178L172 96Q169 108 156 108H44Q31 108 28 96Z', '#40204a', 'opacity=".14"')}${[0, 1, 2].map(r => [0, 1, 2, 3, 4, 5].map(i => p(`M${28 + i * 25 + (r % 2) * 10} ${42 + r * 20}h15v9h-15Z`, '#F2C078')).join('')).join('')}${p('M4 14Q4 4 14 4H186Q196 4 196 14V22Q196 32 186 32H14Q4 32 4 22Z', '#B87526')}${st('M16 18H184', '#FFE7BD', .85, 3)}</svg>`;
+const GIO = k => `<div style="position:absolute;left:19%;top:0;width:62%;height:76%">${thu(k)}</div><svg viewBox="0 0 200 110" style="position:absolute;left:0;bottom:0;height:46%;overflow:visible">${HINH.do3a('gio', 200, 110)}</svg>`;
 T.hung = async c => {
-  const s = c.st, u = M.u, DICH = 12; s.n = s.n || 0; s.k = s.k || tron(['gau', 'heo', 'meo', 'tho', 'khi'])[0];
-  san.style.background = 'linear-gradient(#9ADCF0,#F3F7D0 75%)'; const dy = M.H * .88, ch = Math.min(M.H * .3, 36 * u);
-  const la = (x, y, r, m) => el(x, y, r, r * .92, m);
-  nen(T.may(1) + DOI(M.H * .74) + `
-<div style="left:-4%;right:-4%;top:${-ch * .5}px;height:${ch * 1.5}px"><svg viewBox="0 0 1000 300" preserveAspectRatio="none">${[40, 180, 330, 490, 650, 800, 950].map((x, i) => la(x, 170 + (i % 2) * 26, 118, '#4FA564')).join('')}${[100, 260, 420, 570, 730, 890].map((x, i) => la(x, 120 + (i % 2) * 24, 115, '#69BC72')).join('')}</svg></div>`);
+  const s = c.st, u = M.u, DICH = 12; s.n = s.n || 0; s.k = s.k || T.moi('b_hung', HINH.THU)[0];
+  T.phong(T.canhMoi(s, 'hung', ['dongco', 'trangtrai', 'rung', 'baibien', 'khunglong'])); const dy = M.H * .88, ch = Math.min(M.H * .3, 36 * u), lw = ch * 1.7, nl = Math.ceil(M.W / lw / .62) + 1;
+  nen(Array.from({ length: nl }, (_, i) => dat(i * lw * .62, ch * (i % 2 ? .3 : .42), lw, lw * .65, HINH.do3('bui', 200, 130), 'transform:rotate(180deg)')).join(''));
   const gw = 42 * u, g = new Vat(GIO(s.k), M.W / 2, dy - gw * .36, gw, gw * .98); g.e.style.zIndex = 20;
   const thanh = new Vat('', M.W / 2, 7 * u, 44 * u, 6 * u); thanh.e.style.zIndex = 40; const ve = () => thanh.i.innerHTML = T.THANH(s.n / DICH); ve();
-  const QU = tron(['tao', 'chuoi', 'dau', 'dua', 'cam', 'chanh', 'nho', 'xoai', 'cherry', 'dao', 'le', 'kiwi']).slice(0, 7), fs = new Set(); let id = null, het = false;
+  const QU = tron(['tao', 'chuoi', 'dau', 'dua', 'cam', 'chanh', 'nho', 'xoai', 'cherry', 'dao', 'le', 'kiwi', 'thom', 'duadua', 'bo', 'vietquat', 'carot', 'cachua']).slice(0, 7), fs = new Set(); let id = null, het = false;
   /* kéo ở bất cứ đâu trên màn hình, giỏ chạy theo ngón tay */
   const lop = document.createElement('div'); lop.style.cssText = 'position:absolute;inset:0;z-index:30;touch-action:none;cursor:grab'; san.append(lop); let dx = M.W / 2;
   const theo = ev => { dx = Math.min(M.W - gw * .4, Math.max(gw * .4, ev.clientX)); goiy(); };
@@ -68,15 +65,14 @@ T.hung = async c => {
 };
 /* ===== 11. LÀM KEM ===== */
 const VI = ['#FF9DBB', '#FFF0C9', '#9A6238', '#9ADFB4', '#FFB04A', '#B79CFF'];
-const VIEN = m => `<svg viewBox="0 0 120 100">${p('M8 66C4 26 28 4 60 4C92 4 116 26 112 66C114 80 102 84 96 76C92 92 76 92 72 78C68 94 50 94 47 78C42 92 26 90 24 76C16 84 6 80 8 66Z', m)}${p('M112 66C114 80 102 84 96 76C92 92 76 92 72 78C68 94 50 94 47 78C42 92 26 90 24 76C16 84 6 80 8 66C30 80 90 78 111 54Z', '#40204a', 'opacity=".1"')}${p('M24 40C28 22 42 14 56 14C42 22 34 32 32 48C27 52 23 48 24 40Z', '#fff', 'opacity=".4"')}${st('M20 60C18 32 36 14 60 14C84 14 102 32 100 60', '#fff', .7, 2.6)}</svg>`;
-const OC = `<svg viewBox="0 0 120 150">${p('M12 14H108L66 142Q60 152 54 142Z', '#EDA84F')}${p('M78 14H108L66 142Q63 147 60 147Z', '#40204a', 'opacity=".12"')}<path d="M30 16L82 92M58 16L94 60M88 16L38 92M62 16L26 60" stroke="#B87526" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>${p('M6 10Q6 2 14 2H106Q114 2 114 10V18Q114 26 106 26H14Q6 26 6 18Z', '#F7C47C')}${st('M14 14H106', '#fff', .85, 2.8)}</svg>`;
-const HOP = m => `<svg viewBox="0 0 120 120">${el(60, 108, 50, 9, '#40204a', 'opacity=".16"')}<g transform="translate(12 0) scale(.8)">${VIEN(m).replace(/<svg[^>]*>|<\/svg>/g, '')}</g>${p('M10 58H110L100 102Q98 110 90 110H30Q22 110 20 102Z', '#fff')}${p('M14 78H106L100 102Q98 110 90 110H30Q22 110 20 102Z', m, 'opacity=".75"')}${st('M18 68H102', '#C9A86A', .8, 2.6)}</svg>`;
+const VIEN = m => HINH.do3('vien' + VI.indexOf(m), 120, 100);
+const OC = HINH.do3('ocque', 120, 150);
+const HOP = m => `<svg viewBox="0 0 120 120" style="overflow:visible"><g transform="translate(12 -2) scale(.8)">${HINH.do3a('vien' + VI.indexOf(m), 120, 100)}</g>${HINH.do3a('coc', 120, 120)}</svg>`;
 T.kem = async c => {
-  const s = c.st, u = M.u; if (!s.ds) { s.ds = tron(HINH.THU).slice(0, 2); s.i = 0; }
-  san.style.background = 'linear-gradient(#FFE0E8,#FFB9CE)'; const by = M.H * (M.L ? .7 : .66);
-  nen(`<div style="left:0;right:0;top:0;height:${by}px"><svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 36 }, (_, i) => `<circle cx="${(i % 9) * 125 + (Math.floor(i / 9) % 2) * 62}" cy="${Math.floor(i / 9) * 125 + 60}" r="13" fill="#fff" opacity=".45"/>`).join('')}</svg></div>
-<div style="left:0;right:0;top:0;height:${12 * u}px"><svg viewBox="0 0 1000 100" preserveAspectRatio="none">${Array.from({ length: 12 }, (_, i) => p(`M${i * 84} 0H${i * 84 + 84}V60Q${i * 84 + 84} 98 ${i * 84 + 42} 98Q${i * 84} 98 ${i * 84} 60Z`, i % 2 ? '#fff' : '#3FB4A8')).join('')}</svg></div>
-<div style="left:0;right:0;top:${by}px;bottom:0;background:#3FB4A8"></div><div style="left:0;right:0;top:${by}px;height:${3 * u}px;background:#FFF6E2"></div>`);
+  const s = c.st, u = M.u; if (!s.ds) { s.ds = T.moi('b_kem', HINH.THU, 2); s.i = 0; }
+  T.phong(T.canhMoi(s, 'kem', ['keo', 'baibien', 'dongco', 'thanhpho'])); const by = M.H * (M.L ? .7 : .66);
+  nen(`<div style="left:0;right:0;top:0;height:${12 * u}px"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="ms1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DDE6F0"/></linearGradient><linearGradient id="ms2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9DBE"/><stop offset="1" stop-color="#EE5E92"/></linearGradient></defs>${Array.from({ length: 12 }, (_, i) => p(`M${i * 84} 0H${i * 84 + 84}V60Q${i * 84 + 84} 98 ${i * 84 + 42} 98Q${i * 84} 98 ${i * 84} 60Z`, i % 2 ? 'url(#ms1)' : 'url(#ms2)')).join('')}</svg></div>
+<div style="left:0;right:0;top:${by}px;bottom:0;background:linear-gradient(#5FD0C2,#2E9C92)"></div><div style="left:-1%;right:-1%;top:${by - .6 * u}px;height:${3.6 * u}px;border-radius:99px;background:linear-gradient(#fff,#F3DFC4);box-shadow:0 ${u}px ${2 * u}px rgba(10,70,70,.35)"></div>`);
   for (; s.i < s.ds.length; s.i++) {
     const kw = M.L ? 21 * u : 32 * u, kh = kw * 3.05, kx = M.W / 2, ky = by + (M.L ? 4 : 6) * u - kh / 2, kem = new Vat('<div style="position:relative;width:100%;height:100%"></div>', kx, ky, kw, kh), kg = kem.i.firstChild; kem.e.style.zIndex = 8; kg.innerHTML = `<div style="position:absolute;left:0;bottom:0;width:100%;height:${kw * 1.25}px;z-index:9">${OC}</div>`; kem.dat({ s: 0 }).toi({ s: 1 }, 400, 'nay');
     const them = (html, w, x, y, z) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${kw / 2 + x - w / 2}px;bottom:${y}px;width:${w}px;height:${w}px;z-index:${z}`; d.innerHTML = html; kg.append(d); };
@@ -109,21 +105,20 @@ T.kem = async c => {
 
 /* ===== 12. MẶC ĐỒ: l = loại (m mũ, k kính, c cổ) ===== */
 const DOM = {
-  vm: ['m', `<svg viewBox="0 0 120 80">${p('M12 72L6 20Q6 12 14 17L36 36L54 8Q60 0 66 8L84 36L106 17Q114 12 114 20L108 72Q60 82 12 72Z', '#FFC83D')}${p('M10 56Q60 68 110 56L108 72Q60 82 12 72Z', '#E89A1C')}${el(60, 9, 7, 7, '#EF5A47')}${el(9, 17, 6, 6, '#3F8FD9')}${el(111, 17, 6, 6, '#3F8FD9')}${el(60, 48, 8, 9, '#EF5A47')}${el(34, 50, 5, 6, '#4FAE5B')}${el(86, 50, 5, 6, '#4FAE5B')}${st('M16 64Q60 75 104 64', '#fff', .8)}</svg>`],
-  tn: ['m', `<svg viewBox="0 0 120 80">${p('M60 2L92 72Q60 84 28 72Z', '#3FB4A8')}${p('M51 22L69 22L76 37L43 39ZM36 55L83 52L89 66Q60 74 31 66Z', '#FFF3DC')}${p('M60 2L92 72Q84 76 74 77Z', '#40204a', 'opacity=".12"')}${el(60, 5, 10, 10, '#EF5A47')}${[30, 42, 54, 66, 78, 90].map(x => el(x, 73 + (x > 36 && x < 84 ? 3 : 0), 7, 6, '#FF8DB0')).join('')}</svg>`],
-  cn: ['m', `<svg viewBox="0 0 120 80">${el(60, 60, 58, 17, '#F2C078')}${p('M24 58C24 18 40 6 60 6C80 6 96 18 96 58Q60 70 24 58Z', '#F7D397')}${p('M24 46Q60 58 96 46V58Q60 70 24 58Z', '#EF5A47')}${st('M10 62Q60 82 110 62', '#A86A1C', .5)}<g transform="translate(76 30) scale(.32)">${HINH.vat('hoa', '#fff').replace(/<svg[^>]*>|<\/svg>/g, '')}</g></svg>`],
-  kt: ['k', `<svg viewBox="0 0 120 50">${p('M52 20Q60 13 68 20V26Q60 20 52 26Z', '#EF5A47')}${[30, 90].map(x => p(`M${x} 47C${x - 34} 26 ${x - 28} 3 ${x - 12} 4Q${x - 3} 4 ${x} 12Q${x + 3} 4 ${x + 12} 4C${x + 28} 3 ${x + 34} 26 ${x} 47Z`, '#EF5A47') + p(`M${x} 39C${x - 24} 23 ${x - 20} 10 ${x - 11} 11Q${x - 3} 12 ${x} 19Q${x + 3} 12 ${x + 11} 11C${x + 20} 10 ${x + 24} 23 ${x} 39Z`, '#5A3F6E') + el(x - 9, 17, 4, 3, '#fff', 'opacity=".65"')).join('')}</svg>`],
-  kr: ['k', `<svg viewBox="0 0 120 50"><path d="M50 22Q60 12 70 22" fill="none" stroke="#3F76C2" stroke-width="7"/>${[29, 91].map(x => el(x, 25, 23, 22, '#BFE8F5', 'fill-opacity=".45" stroke="#3F76C2" stroke-width="7"') + `<path d="M${x - 11} 18Q${x - 7} 11 ${x} 11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>`],
-  ng: ['c', `<svg viewBox="0 0 120 60">${p('M54 26C28 -4 4 0 4 28C4 58 30 60 54 36Z', '#9464D6')}${p('M66 26C92 -4 116 0 116 28C116 58 90 60 66 36Z', '#9464D6')}${p('M54 26C40 24 20 22 8 38C14 56 34 54 54 36ZM66 26C80 24 100 22 112 38C106 56 86 54 66 36Z', '#40204a', 'opacity=".13"')}${el(60, 31, 14, 14, '#FFC83D')}${st('M46 30C26 8 13 12 13 28C13 46 28 48 46 34M74 30C94 8 107 12 107 28C107 46 92 48 74 34', '#fff', .8)}</svg>`],
-  vh: ['c', `<svg viewBox="0 0 120 60"><path d="M6 6Q60 72 114 6" fill="none" stroke="#4FA857" stroke-width="7" stroke-linecap="round"/>${[[10, 10, '#FF7FA0'], [26, 25, '#FFC83D'], [43, 35, '#fff'], [60, 39, '#EF5A47'], [77, 35, '#fff'], [94, 25, '#FFC83D'], [110, 10, '#FF7FA0']].map(a => [0, 1, 2, 3, 4].map(i => el(a[0] + 7 * Math.cos(i * 1.257), a[1] + 7 * Math.sin(i * 1.257), 6, 6, a[2])).join('') + el(a[0], a[1], 4.5, 4.5, '#F0932B')).join('')}</svg>`]
+  vm: ['m', HINH.do3('mu1', 120, 80)],
+  tn: ['m', HINH.do3('mu2', 120, 80)],
+  cn: ['m', HINH.do3('mu3', 120, 80)],
+  kt: ['k', HINH.do3('kinh1', 120, 50)],
+  kr: ['k', HINH.do3('kinh2', 120, 50)],
+  ng: ['c', HINH.do3('noco', 120, 60)],
+  vh: ['c', HINH.do3('vonghoa', 120, 60)]
 };
 const NEO = { m: [100, 18, 104], k: [100, 94, 118], c: [100, 164, 92] }, TL = { m: 80 / 120, k: 50 / 120, c: .5 };
 T.do = async c => {
-  const s = c.st, u = M.u; if (!s.ds) { s.ds = tron(['gau', 'meo', 'heo', 'cho', 'khi', 'truc', 'tho', 'ga']).slice(0, 2); s.i = 0; }
-  san.style.background = '#F7D9EC'; const by = M.H * (M.L ? .9 : .68);
-  nen(`<div style="inset:0"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${Array.from({ length: 11 }, (_, i) => p(`M${i * 100} 0H${i * 100 + 50}V600H${i * 100}Z`, '#FFE8F4')).join('')}</svg></div><div style="left:0;right:0;top:${by}px;bottom:0;background:#C38BD0"></div><div style="left:0;right:0;top:${by}px;height:${2 * u}px;background:#fff"></div>` +
-    dat(M.W / 2, by + 3 * u, Math.min(72 * u, M.W * .8), 15 * u, `<svg viewBox="0 0 200 40" preserveAspectRatio="none">${el(100, 20, 99, 19, '#8E5CB0')}${el(100, 20, 86, 14, 'none', 'stroke="#fff" stroke-width="2" stroke-dasharray="6 6"')}</svg>`));
-  const gh = M.L ? 88 * u : 100 * u, gw = gh * .74; nen(dat(M.W / 2, by - gh * .47, gw, gh, `<svg viewBox="0 0 148 200">${p('M4 80C4 26 34 2 74 2C114 2 144 26 144 80V188Q144 198 134 198H14Q4 198 4 188Z', '#F0932B')}${p('M14 82C14 34 40 12 74 12C108 12 134 34 134 82V188H14Z', '#DDF3F8')}${p('M30 150L104 30L122 48L46 180Z', '#fff', 'opacity=".5"')}${st('M9 82C9 30 36 7 74 7C112 7 139 30 139 82V190', '#fff', .85, 2)}</svg>`));
+  const s = c.st, u = M.u; if (!s.ds) { s.ds = T.moi('b_do', ['be', 'gau', 'meo', 'heo', 'cho', 'khi', 'truc', 'tho', 'ga', 'cao', 'sutu', 'ho'], 2); s.i = 0; }
+  T.phong('phong'); const by = M.H * (M.L ? .9 : .68);
+  nen(dat(M.W / 2, by + 3 * u, Math.min(80 * u, M.W * .86), 16 * u, `<svg viewBox="0 0 200 40" preserveAspectRatio="none">${el(100, 22, 99, 17, '#7A4FB0')}${el(100, 19, 99, 17, '#B48BE8')}${el(100, 18, 84, 12, '#D9BEFF')}</svg>`));
+  const gh = M.L ? 88 * u : 100 * u, gw = gh * .74; nen(dat(M.W / 2, by - gh * .47, gw, gh, `<svg viewBox="0 0 148 200"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset=".5" stop-color="#F5A83A"/><stop offset="1" stop-color="#D9761E"/></linearGradient></defs>${p('M4 80C4 26 34 2 74 2C114 2 144 26 144 80V188Q144 198 134 198H14Q4 198 4 188Z', 'url(#kg)')}${p('M14 82C14 34 40 12 74 12C108 12 134 34 134 82V188H14Z', '#DDF3F8')}${p('M30 150L104 30L122 48L46 180Z', '#fff', 'opacity=".5"')}${st('M9 82C9 30 36 7 74 7C112 7 139 30 139 82V190', '#fff', .85, 2)}</svg>`));
   for (; s.i < s.ds.length; s.i++) {
     const ah = M.L ? 78 * u : 88 * u, aw = ah * .833, a = new Vat(thu(s.ds[s.i], { tran: 1 }) + '<div class="mac" style="position:absolute;inset:0"></div>', M.W / 2, by + 3 * u - ah * .45, aw, ah), mac = a.i.querySelector('.mac'); a.e.style.zIndex = 5; a.dat({ s: 0 }).toi({ s: 1 }, 450, 'nay');
     const neo = l => ({ x: a.x - aw / 2 + (NEO[l][0] + 20) / 240 * aw, y: a.y - ah / 2 + (NEO[l][1] + 44) / 288 * ah, w: NEO[l][2] / 240 * aw });
